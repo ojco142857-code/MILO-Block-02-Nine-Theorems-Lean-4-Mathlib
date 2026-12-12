@@ -1,0 +1,26 @@
+VERIFICACION FORMAL FINAL — BLOQUE 02 DE MILO (9 TEOREMAS)
+Teoremas en orden exacto: #1367, #2, #977, #392, #782, #1172, #587, #1562, #197
+Fecha local (Honda, Tolima, Colombia): 2026-12-12
+Entorno: Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) + Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Paquete Lake: «Bloque02MILO» (sincronizado entre lakefile.lean y lake-manifest.json)
+Ejecucion: serial estricta (LEAN_NUM_THREADS=1, lake env lean -j 1)
+
+RESULTADOS DE COMPILACION:
+- Bloque02MILO.lean           : EXIT_CODE = 0 | 0 sorry | 0 sorryAx | 0 native_decide
+- Bloque02MILOVerificado.lean : EXIT_CODE = 0 | 0 sorry | 0 sorryAx | 0 native_decide
+- Procesos Lean activos al finalizar: 0
+
+AUDITORIA #print axioms (11 DECLARACIONES):
+1.  #1367 cierre_SC10_sp_neg_sq_neg_kq_par : [propext, Classical.choice, Quot.sound]
+2.  #2    criterio_ordenado_reciproco      : [propext, Quot.sound]
+3.  #977  f1_10                            : ninguno (0 axiomas)
+4.  #392  c5101_3                          : [propext, Quot.sound]
+5.  #782  cota_34_a_sq_le_F_sq             : [propext, Classical.choice, Quot.sound]
+6.  #1172 no_2_mul_sq_29                   : [propext, Classical.choice, Quot.sound]
+7.  #587  cota_universal_A1_y_h_global_c2  : [propext, Classical.choice, Quot.sound]
+8.  #1562 hipotenusa_no_cuadrada_soporte_compuesto_legendre_D_mod_H_y_cierre_D_cuadrado_c2_8_163 : [propext, Classical.choice, Quot.sound]
+9.  #197  unicidad_en_ventana              : [propext, Quot.sound]
+10. Testigos: testigos_aritmeticos_bloque02_milo       : [propext, Classical.choice, Quot.sound]
+11. Maestro : teorema_maestro_bloque02_9_teoremas_milo : [propext, Classical.choice, Quot.sound]
+
+DICTAMEN: VERIFICADO Y LISTO PARA PUBLICACION (sin cierre global de N3 ni de 9/9 para ω(E) >= 4).

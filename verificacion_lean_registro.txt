@@ -1,0 +1,23 @@
+=== BLOQUE 02 DE MILO — 9 TEOREMAS (#1367, #2, #977, #392, #782, #1172, #587, #1562, #197) ===
+LEAN_VERSION: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+SORRY_PURO: 0
+SORRY_VERIFICADO: 0
+NATIVE_DECIDE_TOTAL: /tmp/build_bloque02_milo/Bloque02MILO.lean:0
+/tmp/build_bloque02_milo/Bloque02MILOVerificado.lean:0
+=== PASO 1: COMPILACION SERIAL EXTRACTO PURO (LEAN_NUM_THREADS=1, -j 1) ===
+'CuadradosMagicos3x3.Bloque02MILO.cierre_SC10_sp_neg_sq_neg_kq_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Bloque02MILO.criterio_ordenado_reciproco' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Bloque02MILO.f1_10' does not depend on any axioms
+'CuadradosMagicos3x3.Bloque02MILO.c5101_3' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Bloque02MILO.cota_34_a_sq_le_F_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Bloque02MILO.no_2_mul_sq_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Bloque02MILO.cota_universal_A1_y_h_global_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Bloque02MILO.hipotenusa_no_cuadrada_soporte_compuesto_legendre_D_mod_H_y_cierre_D_cuadrado_c2_8_163' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Bloque02MILO.unicidad_en_ventana' depends on axioms: [propext, Quot.sound]
+EXIT_CODE_PURO: 0
+=== PASO 2: COMPILACION SERIAL OBJETIVO VERIFICADO (LEAN_NUM_THREADS=1, -j 1) ===
+'CuadradosMagicos3x3.Bloque02MILO.testigos_aritmeticos_bloque02_milo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Bloque02MILO.teorema_maestro_bloque02_9_teoremas_milo' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_VERIFICADO: 0
+LEAN_ACTIVOS_FIN: 0

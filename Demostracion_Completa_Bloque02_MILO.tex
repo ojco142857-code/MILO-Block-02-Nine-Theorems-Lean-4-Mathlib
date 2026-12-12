@@ -1,0 +1,818 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,longtable,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{\'Indice de contenidos}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Bloque 02 de MILO}\\[6pt]
+{\large Teoremas \#1367, \#2, \#977, \#392, \#782, \#1172, \#587, \#1562 y \#197}\\[8pt]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia --- \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 12 de diciembre de 2026}
+\end{center}
+
+\tableofcontents
+
+\clearpage
+\section{Introducci\'on y alcance del resultado}
+
+Esta memoria desarrolla paso a paso, sin omisiones y en aritm\'etica exacta, las demostraciones completas de los \textbf{nueve teoremas del Bloque 02 de MILO}, en su orden exacto: \textbf{\#1367}, \textbf{\#2}, \textbf{\#977}, \textbf{\#392}, \textbf{\#782}, \textbf{\#1172}, \textbf{\#587}, \textbf{\#1562} y \textbf{\#197}, junto con sus testigos aritm\'eticos y su Teorema Maestro verificados en Lean~4.36.0 + Mathlib.
+
+El marco com\'un es el problema $9/9$ estrictamente positivo de cuadrados m\'agicos $3\times 3$ de cuadrados perfectos ($+z^2>0$, $z\in\mathbb{Z}_{>0}$, ocho sumas iguales a $3E$, primitividad), en la tradici\'on de Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome--Yamagishi~\cite{RomeYamagishi2023} y Auel--Singer~\cite{AuelSinger2025}.
+
+\textbf{Delimitaci\'on honesta del alcance.}
+Cada secci\'on cierra incondicionalmente el enunciado exacto de su teorema bajo sus hip\'otesis declaradas. Este bloque \textbf{no} cierra globalmente el Nivel~3 ($N_3$) ni resuelve el problema general $9/9$ para centros con $\omega(E)\ge 4$, los cuales permanecen expl\'icitamente abiertos.
+
+\begin{table}[h]
+\centering
+\caption{Mapa estructural de los nueve teoremas desarrollados en esta memoria (en orden exacto).}
+{\footnotesize
+\begin{tabular}{|r|l|l|l|}
+\hline
+\textbf{Orden} & \textbf{Teorema} & \textbf{Ubicaci\'on en MILO} & \textbf{Tipo de resultado} \\
+\hline
+1 & \#1367 & Sec. 8.103 ($N_3$, $c=1$, \texttt{\#10 SC}) & Cierre incondicional $k_q$ par ($s_p=s_q=-1$) \\
+2 & \#2    & N1--N2 Base                                 & Rec\'iproco del criterio ordenado de diferencias \\
+3 & \#977  & Sec. 8.55 ($N_3$, aislado $6\text{M}$)      & Cierre exhaustivo \texttt{f1\_10} ($0$ axiomas) \\
+4 & \#392  & C\'odigo \#3 ($N_3$, m\'od. $5101$)         & Cierre auxiliar gaussiano $m\in[255,339]$ \\
+5 & \#782  & Sec. 8.43 ($N_3$, Sistema $153$)            & Cota cuadr\'atica $34 a^2 \le F^2$ \\
+6 & \#1172 & Sec. 8.82 ($N_3$, escalera)                 & Obstrucci\'on cuadr\'atica $2n\neq\square$ en $\mathbb{Z}/29\mathbb{Z}$ \\
+7 & \#587  & Sec. 8.9 ($N_3$, $c=2$)                     & Cotas universales $|A_1|, c h < 16 F^2 Q^2$ \\
+8 & \#1562 & Sec. 8.163 ($N_3$, $c=2$, compuesto)        & Ley $\left(\frac{D}{p}\right)=\left(\frac{2}{p}\right)$ y cierre $D=M^2$ \\
+9 & \#197  & Sec. 8.27 ($N_3$, ventana)                  & Unicidad $h = k$ en $(-6F, 6F)$ bajo $12F\le L$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+% DEMOSTRACION 1: TEOREMA #1367
+% ==============================================================================
+\clearpage
+\section{Demostraci\'on completa del Teorema \#1367}
+
+{\small\emph{Fuente interna:} \path{FORMAL_N3/ViaC_FreyModular_y_CierreParidadSC10_8_103.lean} (l\'ineas 245--354, Secci\'on~8.103).\\
+\emph{Declaraci\'on Lean~4:} \path{cierre_SC10_sp_neg_sq_neg_kq_par}.}
+
+\textbf{Enunciado.} Sean $p,q,r,k_p,n,c,F,G,W,d_1,d_2\in\mathbb{N}$ con $p$ primo, $p\ge 5$, $q\ge 5$, $n\ge 1$, $d_1>0$, $d_2>0$, $p\nmid q$, $p\nmid r$, $F=p^{2k_p}$, $G=q^{4n}$, $W=r^{2c}$, $d_1^2+d_2^2 = q^{2n}r^{2c}$, $F\mid d_1 \lor F\mid d_2$, $W^2 < 36 F G^2$ y $G < 12 F$. Entonces $\mathrm{False}$.
+
+\subsection*{Paso 1.1. Lema auxiliar de potencia prima sobre productos coprimos}
+\textbf{Lema 1.1.1:} \textit{Si $p$ es primo, $\neg(p\mid u \land p\mid v)$ y $p^k \mid u\cdot v$, entonces $p^k\mid u \lor p^k\mid v$.}
+Si $k = 0$, $p^0 = 1\mid u$. Si $k = m+1$, entonces $p\mid u\cdot v$, luego $p\mid u$ o $p\mid v$. Si $p\mid u$, la hip\'otesis impone $p\nmid v$, luego $\gcd(p^k, v) = 1$ y el lema de Euclides da $p^k\mid u$. El caso $p\mid v$ es sim\'etrico y da $p^k\mid v$.
+
+\subsection*{Paso 1.2. Deducci\'on de la desigualdad estricta $F^2 < 2 Z_d$}
+Ponemos $Z_d := q^n r^c$, de modo que $d_1^2 + d_2^2 = Z_d^2$. Como $p\nmid q$ y $p\nmid r$, la primalidad de $p$ da $p\nmid Z_d$. Sea $a\in\{d_1,d_2\}$ el cateto con $F\mid a$ y $b$ el otro cateto ($a>0, b>0, a^2+b^2=Z_d^2$). Entonces $b < Z_d$ (pues $b = Z_d$ forzar\'ia $a^2=0$, absurdo) y
+\[
+  (Z_d - b)(Z_d + b) = Z_d^2 - b^2 = a^2.
+\]
+Como $F = p^{2k_p}\mid a$, resulta $p^{4k_p} = F^2 \mid a^2 = (Z_d - b)(Z_d + b)$. Si $p$ dividiera a $Z_d-b$ y a $Z_d+b$, dividir\'ia a su suma $2 Z_d$, imposible porque $p\ge 5 > 2$ y $p\nmid Z_d$. Por el Lema~1.1.1:
+\[
+  F^2 \mid (Z_d - b) \qquad\lor\qquad F^2 \mid (Z_d + b).
+\]
+Como $0 < Z_d - b < Z_d + b < 2 Z_d$, en ambas alternativas resulta $F^2 \le Z_d + b < 2 Z_d$.
+
+\subsection*{Paso 1.3. Elevaci\'on a la cuarta potencia y contradicci\'on $625 \le G < 372$}
+Notando $Z_d^4 = (q^n r^c)^4 = q^{4n} r^{4c} = G W^2$, elevamos $F^2 < 2 Z_d$ a la cuarta potencia:
+\[
+  F^8 = (F^2)^4 < (2 Z_d)^4 = 16 Z_d^4 = 16 G W^2.
+\]
+Encadenando $W^2 < 36 F G^2$ (con $16 G > 0$) y $G^3 < (12 F)^3 = 1\,728 F^3$ (con $576 F > 0$):
+\[
+  F^4\cdot F^4 = F^8 < 16 G(36 F G^2) = 576 F G^3 < 576 F(1\,728 F^3) = 995\,328 F^4.
+\]
+Cancelando $F^4 > 0$ queda $F^4 < 995\,328 < 1\,048\,576 = 32^4$, lo que obliga a $F < 32$, es decir $F\le 31$. Por $G < 12 F$ resulta $G < 12\cdot 31 = 372$. Sin embargo, $q\ge 5$ y $n\ge 1$ producen
+\[
+  625 = 5^4 \le q^4 \le q^{4n} = G,
+\]
+contradiciendo $G < 372$.
+
+\begin{table}[h]
+\centering
+\caption{Contraste entre la cota $F^4 < 995\,328$ ($F\le 31$) y $G = q^{4n} \ge 625$ frente a $G < 12 F \le 372$ (Teorema \#1367).}
+{\footnotesize
+\begin{tabular}{|r|c|r|r|r|c|r|r|}
+\hline
+$p$ & $k_p$ & $F=p^{2k_p}$ & $F^4$ & $q$ & $n$ & $G=q^{4n}$ & $12F$ \\
+\hline
+$5$ & $1$ & $25$ & $390\,625$ & $5$ & $1$ & $625$ & $300$ \\
+$5$ & $1$ & $25$ & $390\,625$ & $13$ & $1$ & $28\,561$ & $300$ \\
+$5$ & $1$ & $25$ & $390\,625$ & $17$ & $1$ & $83\,521$ & $300$ \\
+$5$ & $2$ & $625$ & $152\,587\,890\,625$ & $5$ & $1$ & $625$ & $7\,500$ \\
+$13$ & $1$ & $169$ & $815\,730\,721$ & $5$ & $1$ & $625$ & $2\,028$ \\
+$17$ & $1$ & $289$ & $6\,975\,757\,441$ & $5$ & $1$ & $625$ & $3\,468$ \\
+$29$ & $1$ & $841$ & $500\,246\,412\,961$ & $5$ & $1$ & $625$ & $10\,092$ \\
+$5$ & $1$ & $25$ & $390\,625$ & $5$ & $2$ & $390\,625$ & $300$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+
+\subsection*{Paso 1.4. Cotas de potencia, sensibilidad de constantes y acoplamiento en \texttt{\#10 SC}}
+La contradicci\'on $625 \le G < 372$ obtenida en la Etapa~3 no es marginal: el margen multiplicativo $625 / 372 \approx 1.68$ se amplifica de manera exponencial cuando $q > 5$ o $n \ge 2$. En particular:
+\begin{itemize}
+  \item Para el segundo primo admisible $q = 13$ ($n = 1$), $G = 13^4 = 28\,561$, lo que supera el techo $12\cdot 31 = 372$ en m\'as de $76$ veces.
+  \item Para el primo $p = 5$ con $k_p = 1$, $F = 25$ es el \'unico valor de $F = p^{2k_p}$ con $p\ge 5, k_p\ge 1$ que satisface $F \le 31$; pero incluso en $F = 25$, el techo $12 F = 300$ queda muy por debajo de $5^4 = 625$.
+  \item Para cualquier $p \ge 7$ o $k_p \ge 2$, ya se viola directamente $F \le 31$ (pues $7^2 = 49 > 31$ y $5^4 = 625 > 31$), de modo que la contradicci\'on se produce incluso antes de invocar $G \ge 625$.
+\end{itemize}
+Combinado con el Teorema~\#1366 ($k_p$ impar en toda la rama $s_p = -1$), el Teorema~\#1367 fija de manera incondicional la paridad impar simult\'anea $(k_p \equiv 1, k_q \equiv 1 \pmod 2)$ en toda la subrama $(s_p = -1, s_q = -1)$ de \texttt{\#10 SC}.
+
+% ==============================================================================
+% DEMOSTRACION 2: TEOREMA #2
+% ==============================================================================
+
+\textbf{Trazabilidad formal en \path{Bloque02MILO.lean}:}
+La declaraci\'on \path{cierre_SC10_sp_neg_sq_neg_kq_par} importa exclusivamente los lemas elementales \path{not_dvd_pow_of_not_dvd}, \path{prime_pow_dvd_mul_of_not_dvd_both}, \path{nat_pow_lt_pow_left} y \path{nat_lt_of_pow_lt_pow} sobre $\mathbb{N}$. El puente aritm\'etico $F^8 < 16 G W^2 < 576 F G^3 < 995\,328 F^4$ se verifica por bloques \texttt{calc} exactos sin pasar por $\mathbb{R}$, el salto final $995\,328 < 32^4$ se decide en el n\'ucleo (\texttt{by decide}), y la contradicci\'on $625 \le G < 12 F \le 372$ cierra por \texttt{omega} sobre \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\clearpage
+\section{Demostraci\'on completa del Teorema \#2}
+
+{\small\emph{Fuente interna:} \path{FORMAL/AuditoriaNivel3Inicio.lean} (l\'ineas 15--22, N1--N2 Base).\\
+\emph{Declaraci\'on Lean~4:} \path{criterio_ordenado_reciproco}.}
+
+\textbf{Enunciado.} Para cualesquiera $d_1,d_2,d_3,d_4\in\mathbb{Z}$ con $0<d_1$, $d_1<d_2$, $d_3=d_1+d_2$ y $(d_4-d_3=d_1 \lor d_4-d_3=d_2)$, existen $x,y\in\mathbb{Z}$ con $0<x<y$, $((d_1=x\land d_2=y-x)\lor(d_1=y-x\land d_2=x))$, $d_3=y$ y $d_4=x+y$.
+
+\subsection*{Paso 2.1. Construcci\'on de testigos $(x, y)$ en cada rama}
+\begin{enumerate}
+  \item \textbf{Caso 1 ($d_4 - d_3 = d_1$):} tomamos $x := d_1$, $y := d_3$.
+  \begin{align*}
+    0 < d_1 &= x, & y - x &= d_3 - d_1 = (d_1+d_2) - d_1 = d_2 > d_1 > 0 \implies x < y, \\
+    d_3 &= y, & x + y &= d_1 + d_3 = (d_4 - d_3) + d_3 = d_4.
+  \end{align*}
+  Se satisface la rama izquierda $(d_1 = x \land d_2 = y - x)$.
+  \item \textbf{Caso 2 ($d_4 - d_3 = d_2$):} tomamos $x := d_2$, $y := d_3$.
+  \begin{align*}
+    0 < d_1 < d_2 &= x, & y - x &= d_3 - d_2 = (d_1+d_2) - d_2 = d_1 > 0 \implies x < y, \\
+    d_3 &= y, & x + y &= d_2 + d_3 = (d_4 - d_3) + d_3 = d_4.
+  \end{align*}
+  Se satisface la rama derecha $(d_1 = y - x \land d_2 = x)$.
+\end{enumerate}
+
+\subsection*{Paso 2.2. Reconstrucci\'on matricial y necesidad de $0 < d_1 < d_2$}
+Sustituyendo el par $(x, y)$ construido en la matriz de Lucas $M(E,x,y)$ se recupera una matriz $3\times 3$ de centro $E$ cuyas ocho sumas son $3E$ y cuyas cuatro diferencias absolutas respecto de $E$ son precisamente $\{d_1, d_2, d_3, d_4\}$. Si se retira $0 < d_1$, la instancia $(0, 5, 5, 10)$ cumple $d_3 = d_1+d_2$ y $d_4-d_3=d_2$, pero da $x=5=y$ (violando $x < y$). En \path{Bloque02MILO.lean}, \path{criterio_ordenado_reciproco} depende solo de \texttt{[propext, Quot.sound]}.
+
+
+\subsection*{Paso 2.3. Verificaci\'on matricial expl\'icita de las ocho sumas m\'agicas}
+Una vez reconstruido el par $(x, y)$ mediante el Teorema~\#2 ($0 < x < y$), la matriz de Lucas asociada a cualquier centro $E\in\mathbb{Z}$ es
+\[
+M(E, x, y) =
+\begin{pmatrix}
+E - x     & E + x + y & E - y     \\
+E + x - y & E         & E - x + y \\
+E + y     & E - x - y & E + x
+\end{pmatrix}.
+\]
+Comprobando directamente las ocho l\'ineas:
+\begin{align*}
+  \text{Filas 1--3:}\quad & (E-x)+(E+x+y)+(E-y) = 3E,\quad (E+x-y)+E+(E-x+y) = 3E,\\
+                          & (E+y)+(E-x-y)+(E+x) = 3E,\\
+  \text{Columnas 1--3:}\quad & (E-x)+(E+x-y)+(E+y) = 3E,\quad (E+x+y)+E+(E-x-y) = 3E,\\
+                             & (E-y)+(E-x+y)+(E+x) = 3E,\\
+  \text{Diagonales:}\quad & (E-x)+E+(E+x) = 3E,\quad (E-y)+E+(E+y) = 3E.
+\end{align*}
+En consecuencia, el Teorema~\#2 garantiza que toda cuaterna $(d_1, d_2, d_3, d_4)$ que supere el filtro aditivo ($d_3 = d_1+d_2$ y $d_4 - d_3\in\{d_1, d_2\}$) con $0 < d_1 < d_2$ se realiza efectivamente como las cuatro diferencias de una matriz m\'agica $3\times 3$ entera, y el problema $9/9$ estrictamente positivo se reduce exactamente a exigir que las nueve entradas $E$ y $E\pm d_i$ ($i=1,2,3,4$) sean cuadrados perfectos positivos.
+
+% ==============================================================================
+% DEMOSTRACION 3: TEOREMA #977
+% ==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Reconstrucci\'on expl\'icita de $(x, y)$ desde $(d_1, d_2, d_3, d_4)$ mediante el Teorema \#2.}
+{\footnotesize
+\begin{tabular}{|r|r|r|r|c|r|r|c|}
+\hline
+$d_1$ & $d_2$ & $d_3$ & $d_4$ & Rama activa & $x$ & $y$ & Verificaci\'on $0<x<y$ \\
+\hline
+$3$      & $4$       & $7$       & $10$      & $d_4-d_3=d_1$ & $3$      & $7$       & $0 < 3 < 7$ (testigo Lean) \\
+$3$      & $5$       & $8$       & $13$      & $d_4-d_3=d_2$ & $5$      & $8$       & $0 < 5 < 8$ \\
+$5$      & $7$       & $12$      & $19$      & $d_4-d_3=d_2$ & $7$      & $12$      & $0 < 7 < 12$ \\
+$11$     & $18$      & $29$      & $40$      & $d_4-d_3=d_1$ & $11$     & $29$      & $0 < 11 < 29$ \\
+$12\,288$& $156\,048$& $168\,336$& $180\,624$& $d_4-d_3=d_1$ & $12\,288$& $168\,336$& AB1 ($E=425^2$) \\
+\hline
+\end{tabular}}
+\end{table}
+
+\textbf{Trazabilidad formal en \path{Bloque02MILO.lean}:}
+La declaraci\'on \path{criterio_ordenado_reciproco} construye expl\'icitamente el testigo existencial $\langle d_1, d_3, \dots\rangle$ en la rama $d_4-d_3=d_1$ y $\langle d_2, d_3, \dots\rangle$ en la rama $d_4-d_3=d_2$, cerrando todas las desigualdades e identidades mediante \texttt{rfl} y \texttt{omega} sobre \texttt{[propext, Quot.sound]} (sin \texttt{Classical.choice}). En \path{Bloque02MILOVerificado.lean} se certifica la instancia $(3,4,7,10)\mapsto(x,y)=(3,7)$.
+
+\clearpage
+\section{Demostraci\'on completa del Teorema \#977}
+
+{\small\emph{Fuente interna:} \path{FORMAL_N3/CierreAislado6M_8_55.lean} (l\'inea 214, Secci\'on~8.55).\\
+\emph{Declaraci\'on Lean~4:} \path{f1_10}.}
+
+\textbf{Enunciado.} $\texttt{f1Libre 99 11} = \texttt{true}$, recorriendo $j\in\{99,100,\dots,109\}$ con $g(j) = (83\,521 + (2j+1)^2)/2$.
+
+\subsection*{Paso 3.1. Ramas m\'odulo $289$, identidad $L^2 = g^2 - 9K^2$ y cobertura $100\%$}
+De $8K^2 = g^2 - 289 N_*$ y $8L^2 = 2601 N_* - g^2$ se obtiene $8(K^2+L^2) = 2312 N_* = 8\cdot 289 N_*$, luego $L^2 = g^2 - 9K^2 \ge 0$ y $3K \le g$. Multiplicando $8K^2 \equiv g^2\pmod{289}$ por $61^2$ ($8\cdot 61^2 = 103\cdot 289 + 1$) resulta $K \equiv 61 g$ o $K \equiv 228 g\pmod{289}$. Para $j\in[99,109]$ se verifica:
+\[
+  g(99) = \frac{83\,521 + 199^2}{2} = 61\,561 \le g(j) \le \frac{83\,521 + 219^2}{2} = 65\,741 = g(109) \le 125\,282.
+\]
+As\'i $K \le g/3 < 21\,914 < 289\cdot 150 = 43\,350$, y los $300$ pares $(c,q)\in\{61,228\}\times[0,149]$ cubren $100\%$ de los candidatos en cada una de las $11$ filas (ninguna divisible por $17$, total $3\,300$ pares evaluados).
+
+\begin{table}[h]
+\centering
+\caption{Los $15$ m\'odulos de residuos cuadr\'aticos exactos de \texttt{pasaQR6M} (Teorema \#977).}
+{\footnotesize
+\begin{tabular}{|r|c|p{11.2cm}|}
+\hline
+\textbf{M\'od.} & \textbf{Cant.} & \textbf{Residuos cuadr\'aticos exactos} \\
+\hline
+$16$ & $4$ & 0, 1, 4, 9 \\
+$9$ & $4$ & 0, 1, 4, 7 \\
+$5$ & $3$ & 0, 1, 4 \\
+$7$ & $4$ & 0, 1, 2, 4 \\
+$11$ & $6$ & 0, 1, 3, 4, 5, 9 \\
+$13$ & $7$ & 0, 1, 3, 4, 9, 10, 12 \\
+$19$ & $10$ & 0, 1, 4, 5, 6, 7, 9, 11, 16, 17 \\
+$23$ & $12$ & 0, 1, 2, 3, 4, 6, 8, 9, 12, 13, 16, 18 \\
+$29$ & $15$ & 0, 1, 4, 5, 6, 7, 9, 13, 16, 20, 22, 23, 24, 25, 28 \\
+$31$ & $16$ & 0, 1, 2, 4, 5, 7, 8, 9, 10, 14, 16, 18, 19, 20, 25, 28 \\
+$37$ & $19$ & 0, 1, 3, 4, 7, 9, 10, 11, 12, 16, 21, 25, 26, 27, 28, 30, 33, 34, 36 \\
+$41$ & $21$ & 0, 1, 2, 4, 5, 8, 9, 10, 16, 18, 20, 21, 23, 25, 31, 32, 33, 36, 37, 39, 40 \\
+$43$ & $22$ & 0, 1, 4, 6, 9, 10, 11, 13, 14, 15, 16, 17, 21, 23, 24, 25, 31, 35, 36, 38, 40, 41 \\
+$47$ & $24$ & 0, 1, 2, 3, 4, 6, 7, 8, 9, 12, 14, 16, 17, 18, 21, 24, 25, 27, 28, 32, 34, 36, 37, 42 \\
+$53$ & $27$ & 0, 1, 4, 6, 7, 9, 10, 11, 13, 15, 16, 17, 24, 25, 28, 29, 36, 37, 38, 40, 42, 43, 44, 46, 47, 49, 52 \\
+\hline
+\end{tabular}}
+\end{table}
+
+\subsection*{Paso 3.2. Evaluaci\'on exhaustiva de las $11$ filas y certificaci\'on con $0$ axiomas}
+\begin{table}[h]
+\centering
+\caption{Cobertura exacta de los $11$ valores de $g(j)=(83521+(2j+1)^2)/2$ en \texttt{f1\_10} ($j\in[99,109]$, $300$ pares $(c,q)$ por fila).}
+{\small
+\begin{tabular}{|r|r|r|r|r|r|r|r|}
+\hline
+$j$ & $g(j)$ & $g\bmod 17$ & $g^2<9K^2$ & Criba QR & Filtro $N_*$ & $\gcd>1$ & Superv. \\
+\hline
+$99$ & $61\,561$ & $4$ & $158$ & $142$ & $0$ & $0$ & $0$ \\
+$100$ & $61\,961$ & $13$ & $157$ & $143$ & $0$ & $0$ & $0$ \\
+$101$ & $62\,365$ & $9$ & $156$ & $144$ & $0$ & $0$ & $0$ \\
+$102$ & $62\,773$ & $9$ & $155$ & $145$ & $0$ & $0$ & $0$ \\
+$103$ & $63\,185$ & $13$ & $154$ & $146$ & $0$ & $0$ & $0$ \\
+$104$ & $63\,601$ & $4$ & $154$ & $146$ & $0$ & $0$ & $0$ \\
+$105$ & $64\,021$ & $16$ & $153$ & $147$ & $0$ & $0$ & $0$ \\
+$106$ & $64\,445$ & $15$ & $152$ & $148$ & $0$ & $0$ & $0$ \\
+$107$ & $64\,873$ & $1$ & $151$ & $149$ & $0$ & $0$ & $0$ \\
+$108$ & $65\,305$ & $8$ & $149$ & $151$ & $0$ & $0$ & $0$ \\
+$109$ & $65\,741$ & $2$ & $149$ & $151$ & $0$ & $0$ & $0$ \\
+\hline
+\textbf{Total} & $11$ filas & $0$ m\'ult. $17$ & $1688$ & $1612$ & $0$ & $0$ & $\mathbf{0}$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Trazas exactas de candidatos que superan la criba QR en \texttt{f1\_10} y caen en \texttt{pasaFiltrosN854} o $\gcd(g,N_*)>1$.}
+{\footnotesize
+\begin{tabular}{|r|r|r|r|r|r|c|c|r|}
+\hline
+$j$ & $g$ & $c$ & $q$ & $K$ & $N_*$ & $N_*\bmod 8$ & $N_*\bmod 17$ & $\gcd(g,N_*)$ \\
+\hline
+\hline
+\end{tabular}}
+\end{table}
+
+La suma exacta de descartes es $1688 + 1612 + 0 + 0 = 3\,300$ pares con \textbf{$0$ supervivientes}. En \path{Bloque02MILO.lean}, \path{f1_10} se verifica por \texttt{decide} con \textbf{$0$ axiomas}.
+
+
+\subsection*{Paso 3.3. Verificaci\'on expl\'icita de extremos y ausencia de m\'ultiplos de $17$}
+Comprobamos aritm\'eticamente los dos extremos y el punto medio del bloque \texttt{f1\_10} ($j\in[99,109]$):
+\begin{itemize}
+  \item \textbf{Extremo inferior ($j = 99$):} $2j+1 = 199$, $199^2 = 39\,601$, $g(99) = (83\,521 + 39\,601)/2 = 61\,561$. Su resto m\'odulo $17$ es $61\,561 = 17\cdot 3\,621 + 4 \equiv 4\pmod{17}$, y sus dos ra\'ices iniciales m\'odulo $289$ son $r_0^{(1)} = 61\cdot 61\,561\bmod 289 = 276$ y $r_0^{(2)} = 228\cdot 61\,561\bmod 289 = 13$.
+  \item \textbf{Punto medio ($j = 104$):} $2j+1 = 209$, $209^2 = 43\,681$, $g(104) = (83\,521 + 43\,681)/2 = 63\,601 \equiv 14\pmod{17}$, con $K\le 63\,601/3 < 21\,201$.
+  \item \textbf{Extremo superior ($j = 109$):} $2j+1 = 219$, $219^2 = 47\,961$, $g(109) = (83\,521 + 47\,961)/2 = 65\,741 \equiv 7\pmod{17}$. Como $17\mid(2j+1)$ solo ocurre en $j\equiv 8\pmod{17}$ ($j = 93$ en \texttt{f1\_09} y $j = 110$ en \texttt{f1\_11}), ninguna de las $11$ filas de \texttt{f1\_10} cae en la guarda $17\mid g$, por lo que las $3\,300$ parejas $(c,q)$ son filtradas \'integramente.
+\end{itemize}
+
+% ==============================================================================
+% DEMOSTRACION 4: TEOREMA #392
+% ==============================================================================
+
+\textbf{Trazabilidad formal en \path{Bloque02MILO.lean}:}
+Las $15$ tablas de residuos cuadr\'aticos (\texttt{esSq16} a \texttt{esSq53}), la funci\'on \path{pasaQR6M}, el filtro \path{pasaFiltrosN854} y el barrido \path{f1Libre 99 11} operan \'integramente sobre \texttt{Nat} y \texttt{Bool} sin llamar a \texttt{Nat.sqrt}. La demostraci\'on de \path{f1_10} se cierra en el n\'ucleo mediante \texttt{by decide}, con \textbf{cero axiomas} (\texttt{does not depend on any axioms}).
+
+\clearpage
+\section{Demostraci\'on completa del Teorema \#392}
+
+{\small\emph{Fuente interna:} \path{FORMAL_N3/Codigo03_MILO4080_661_Bloque3_Constantes_Log661_CierreAux.lean} (l\'inea 156, C\'odigo~\#3).\\
+\emph{Declaraci\'on Lean~4:} \path{c5101_3}.}
+
+\textbf{Enunciado.} Para todo $r\in\mathrm{Fin}\,85$, $m = 255 + r$ cumple \path{check5101Prop m} en $(\mathbb{Z}/5101\mathbb{Z})[i]$ con $h_{17} = (3160, 2735)$.
+
+\subsection*{Paso 4.1. Norma unitaria, orden exacto $425$ y evaluaci\'on de los $85$ exponentes}
+Verificamos $3160^2 + 2735^2 = 17\,465\,825 = 3424\cdot 5101 + 1 \equiv 1\pmod{5101}$, $h_{17}^{425} = (1,0)$, $h_{17}^{85} = (1712, 476)\neq (1,0)$ y $h_{17}^{25} = (1775, 4921)\neq (1,0)$. Como $D - D' \equiv 1749 u$ y $D + D' \equiv 3379 v\pmod{5101}$ con $1749, 3379\in(\mathbb{Z}/5101\mathbb{Z})^\times$, las $85$ filas de la tabla siguiente demuestran directamente que $(D-D')$ y $(D+D')$ son siempre no nulos m\'odulo $5101$ en $[255,339]$.
+
+{\footnotesize
+\begin{longtable}{|r|r|r|r|r|r|r|}
+\caption{Evaluaci\'on exhaustiva de los $85$ exponentes $m\in[255,339]$ del Teorema \#392 (\texttt{c5101\_3}) en $(\mathbb{Z}/5101\mathbb{Z})[i]$.}\\
+\hline
+$m$ & $u$ & $v$ & $D$ & $D'$ & $(D-D')\bmod 5101$ & $(D+D')\bmod 5101$ \\
+\hline
+\endfirsthead
+\hline
+$m$ & $u$ & $v$ & $D$ & $D'$ & $(D-D')\bmod 5101$ & $(D+D')\bmod 5101$ \\
+\hline
+\endhead
+\hline
+\endfoot
+$255$ & $838$ & $2496$ & $1853$ & $178$ & $1675$ & $2031$ \\
+$256$ & $4340$ & $2795$ & $1363$ & $991$ & $372$ & $2354$ \\
+$257$ & $4986$ & $2242$ & $1819$ & $4015$ & $2905$ & $733$ \\
+$258$ & $3404$ & $1168$ & $2164$ & $1435$ & $729$ & $3599$ \\
+$259$ & $2478$ & $3472$ & $3981$ & $708$ & $3273$ & $4689$ \\
+$260$ & $2587$ & $2471$ & $4725$ & $4649$ & $76$ & $4273$ \\
+$261$ & $3758$ & $4188$ & $1866$ & $4313$ & $2654$ & $1078$ \\
+$262$ & $2818$ & $1701$ & $5085$ & $3969$ & $1116$ & $3953$ \\
+$263$ & $3512$ & $3426$ & $4135$ & $3251$ & $884$ & $2285$ \\
+$264$ & $3672$ & $1975$ & $793$ & $624$ & $169$ & $1417$ \\
+$265$ & $4180$ & $1528$ & $3544$ & $2457$ & $1087$ & $900$ \\
+$266$ & $950$ & $3893$ & $3897$ & $172$ & $3725$ & $4069$ \\
+$267$ & $1044$ & $109$ & $2969$ & $3171$ & $4899$ & $1039$ \\
+$268$ & $1537$ & $1453$ & $3806$ & $3820$ & $5087$ & $2525$ \\
+$269$ & $492$ & $1051$ & $4837$ & $1297$ & $3540$ & $1033$ \\
+$270$ & $1394$ & $4466$ & $842$ & $1014$ & $4929$ & $1856$ \\
+$271$ & $161$ & $236$ & $1361$ & $327$ & $1034$ & $1688$ \\
+$272$ & $1027$ & $2663$ & $392$ & $4822$ & $671$ & $113$ \\
+$273$ & $2007$ & $1725$ & $2094$ & $1339$ & $755$ & $3433$ \\
+$274$ & $2127$ & $3601$ & $1694$ & $200$ & $1494$ & $1894$ \\
+$275$ & $4599$ & $1034$ & $2088$ & $2714$ & $4475$ & $4802$ \\
+$276$ & $3156$ & $1999$ & $3280$ & $2718$ & $562$ & $897$ \\
+$277$ & $1512$ & $2570$ & $2149$ & $5080$ & $2170$ & $2128$ \\
+$278$ & $3612$ & $3918$ & $4639$ & $2289$ & $2350$ & $1827$ \\
+$279$ & $4454$ & $4037$ & $884$ & $65$ & $819$ & $949$ \\
+$280$ & $3451$ & $4922$ & $1747$ & $431$ & $1316$ & $2178$ \\
+$281$ & $4192$ & $2206$ & $1592$ & $5022$ & $1671$ & $1513$ \\
+$282$ & $496$ & $1066$ & $521$ & $187$ & $334$ & $708$ \\
+$283$ & $3615$ & $1594$ & $983$ & $3588$ & $2496$ & $4571$ \\
+$284$ & $4026$ & $3640$ & $4122$ & $2028$ & $2094$ & $1049$ \\
+$285$ & $2018$ & $2797$ & $4351$ & $4761$ & $4691$ & $4011$ \\
+$286$ & $2335$ & $3536$ & $4909$ & $1794$ & $3115$ & $1602$ \\
+$287$ & $3090$ & $2343$ & $1348$ & $3998$ & $2451$ & $245$ \\
+$288$ & $4938$ & $1122$ & $882$ & $313$ & $569$ & $1195$ \\
+$289$ & $2253$ & $3408$ & $2600$ & $75$ & $2525$ & $2675$ \\
+$290$ & $2232$ & $1016$ & $797$ & $4395$ & $1503$ & $91$ \\
+$291$ & $4823$ & $654$ & $4854$ & $1380$ & $3474$ & $1133$ \\
+$292$ & $653$ & $454$ & $4170$ & $4697$ & $4574$ & $3766$ \\
+$293$ & $529$ & $1864$ & $2881$ & $941$ & $1940$ & $3822$ \\
+$294$ & $1472$ & $1817$ & $3382$ & $4859$ & $3624$ & $3140$ \\
+$295$ & $3388$ & $4326$ & $3270$ & $5020$ & $3351$ & $3189$ \\
+$296$ & $1791$ & $2244$ & $3968$ & $3523$ & $445$ & $2390$ \\
+$297$ & $1714$ & $2075$ & $3075$ & $4677$ & $3499$ & $2651$ \\
+$298$ & $1266$ & $2186$ & $323$ & $5024$ & $400$ & $246$ \\
+$299$ & $1038$ & $5038$ & $2986$ & $3480$ & $4607$ & $1365$ \\
+$300$ & $4109$ & $2633$ & $2598$ & $3266$ & $4433$ & $763$ \\
+$301$ & $3752$ & $1161$ & $1356$ & $4095$ & $2362$ & $350$ \\
+$302$ & $4184$ & $4750$ & $2743$ & $4862$ & $2982$ & $2504$ \\
+$303$ & $645$ & $4555$ & $1206$ & $422$ & $784$ & $1628$ \\
+$304$ & $1618$ & $3008$ & $3384$ & $4557$ & $3928$ & $2840$ \\
+$305$ & $2711$ & $4780$ & $2282$ & $4673$ & $2710$ & $1854$ \\
+$306$ & $2744$ & $3571$ & $3430$ & $4215$ & $4316$ & $2544$ \\
+$307$ & $1070$ & $2217$ & $1169$ & $1806$ & $4464$ & $2975$ \\
+$308$ & $831$ & $523$ & $3503$ & $3869$ & $4735$ & $2271$ \\
+$309$ & $1921$ & $2796$ & $4552$ & $1181$ & $3371$ & $632$ \\
+$310$ & $4610$ & $333$ & $598$ & $2389$ & $3310$ & $2987$ \\
+$311$ & $1468$ & $152$ & $68$ & $3440$ & $1729$ & $3508$ \\
+$312$ & $4633$ & $1319$ & $678$ & $3050$ & $2729$ & $3728$ \\
+$313$ & $4453$ & $894$ & $52$ & $982$ & $4171$ & $1034$ \\
+$314$ & $1211$ & $1954$ & $1498$ & $374$ & $1124$ & $1872$ \\
+$315$ & $2668$ & $3966$ & $4953$ & $935$ & $4018$ & $787$ \\
+$316$ & $1744$ & $1953$ & $1726$ & $1868$ & $4959$ & $3594$ \\
+$317$ & $1252$ & $4776$ & $2530$ & $1111$ & $1419$ & $3641$ \\
+$318$ & $4346$ & $4851$ & $1340$ & $676$ & $664$ & $2016$ \\
+$319$ & $1684$ & $1635$ & $3711$ & $1672$ & $2039$ & $282$ \\
+$320$ & $2949$ & $3925$ & $2883$ & $2193$ & $690$ & $5076$ \\
+$321$ & $2043$ & $3303$ & $1178$ & $3772$ & $2507$ & $4950$ \\
+$322$ & $3281$ & $2844$ & $4819$ & $4975$ & $4945$ & $4693$ \\
+$323$ & $3413$ & $5055$ & $1932$ & $765$ & $1167$ & $2697$ \\
+$324$ & $4952$ & $2294$ & $3829$ & $4279$ & $4651$ & $3007$ \\
+$325$ & $3693$ & $1084$ & $3305$ & $2114$ & $1191$ & $318$ \\
+$326$ & $2834$ & $3044$ & $277$ & $1783$ & $3595$ & $2060$ \\
+$327$ & $2677$ & $1125$ & $2793$ & $3438$ & $4456$ & $1130$ \\
+$328$ & $890$ & $1263$ & $2023$ & $1218$ & $805$ & $3241$ \\
+$329$ & $821$ & $3071$ & $4562$ & $2014$ & $2548$ & $1475$ \\
+$330$ & $113$ & $3253$ & $4066$ & $267$ & $3799$ & $4333$ \\
+$331$ & $4300$ & $3960$ & $3922$ & $2096$ & $1826$ & $917$ \\
+$332$ & $2860$ & $3542$ & $2316$ & $4257$ & $3160$ & $1472$ \\
+$333$ & $3158$ & $3393$ & $3530$ & $4571$ & $4060$ & $3000$ \\
+$334$ & $588$ & $715$ & $611$ & $2601$ & $3111$ & $3212$ \\
+$335$ & $4575$ & $1022$ & $1634$ & $3428$ & $3307$ & $5062$ \\
+$336$ & $944$ & $459$ & $1845$ & $3513$ & $3433$ & $257$ \\
+$337$ & $3537$ & $2490$ & $2981$ & $4281$ & $3801$ & $2161$ \\
+$338$ & $314$ & $4857$ & $82$ & $1804$ & $3379$ & $1886$ \\
+$339$ & $1755$ & $1033$ & $58$ & $1365$ & $3794$ & $1423$ \\
+\end{longtable}}
+
+En \path{Bloque02MILO.lean}, \path{c5101_3} compila mediante \texttt{decide} sobre \texttt{[propext, Quot.sound]}.
+
+
+\subsection*{Paso 4.2. Estructura de orden $\tau_Q = 425$ y ensamblaje de los cinco tramos}
+La partici\'on de $\mathrm{Fin}\,425$ en los cinco tramos de $85$ exponentes (\texttt{c5101\_0}: $[0,84]$, \texttt{c5101\_1}: $[85,169]$, \texttt{c5101\_2}: $[170,254]$, \texttt{c5101\_3}: $[255,339]$ y \texttt{c5101\_4}: $[340,424]$) permite verificar la propiedad universal en $(\mathbb{Z}/5101\mathbb{Z})[i]$ sin exceder los l\'imites de memoria del n\'ucleo de Lean~4. El Teorema~\#392 (\texttt{c5101\_3}) certifica el cuarto tramo $[255,339]$. Como la norma de $h_{17}=(3160,2735)$ es $1$ m\'odulo $5101$ y $h_{17}^{425}=(1,0)$ con $h_{17}^{85}\neq(1,0)$ y $h_{17}^{25}\neq(1,0)$, el subgrupo $\langle h_{17}\rangle$ tiene orden exacto $425 = 5^2\cdot 17$; cualquier coincidencia $D = D'$ ($u=0$) o $D+D'=0$ ($v=0$) obligar\'ia a $h_{17}^{4m}=(1,0)$, es decir $425\mid m$, imposible en $[255,339]$.
+
+% ==============================================================================
+% DEMOSTRACION 5: TEOREMA #782
+% ==============================================================================
+
+\textbf{Trazabilidad formal en \path{Bloque02MILO.lean}:}
+La multiplicaci\'on gaussiana \path{gm} y la exponenciaci\'on binaria \path{gp} de profundidad $20$ eval\'uan $h_{17}^m$ en $(\mathbb{Z}/5101\mathbb{Z})^2$ de manera exacta para todo $m = 255 + r$ ($r\in\mathrm{Fin}\,85$). La prueba de \path{c5101_3} se cierra por \texttt{by decide} sobre \texttt{[propext, Quot.sound]}.
+
+\clearpage
+\section{Demostraci\'on completa del Teorema \#782}
+
+{\small\emph{Fuente interna:} \path{FORMAL_N3/Sistema153_8_43.lean} (l\'ineas 20--24, Secci\'on~8.43).\\
+\emph{Declaraci\'on Lean~4:} \path{cota_34_a_sq_le_F_sq}.}
+
+\textbf{Enunciado.} Para cualesquiera $b, F, a\in\mathbb{Z}$, si $b^2 = F^2 - 34 a^2$, entonces $34 a^2 \le F^2$.
+
+\subsection*{Paso 5.1. Demostraci\'on directa y acoplamiento con el Sistema 153}
+Para todo $b\in\mathbb{Z}$ se cumple $0 \le b^2$. Por la hip\'otesis $b^2 = F^2 - 34 a^2$ resulta
+\[
+  0 \le F^2 - 34 a^2 \implies 34 a^2 \le F^2.
+\]
+Sumando $16 F^2$ a $9(34 a^2) = 306 a^2 \le 9 F^2$ en la tercera ecuaci\'on del Sistema~153 ($K_A^2 = 16 F^2 + 306 a^2$) se obtiene de inmediato $K_A^2 \le 25 F^2$, esto es $|K_A| \le 5 |F|$. An\'alogamente, de $g^2 = F^2 + 16 a^2$ se deduce $17 g^2 = 17 F^2 + 8(34 a^2) \le 25 F^2$.
+
+\begin{table}[h]
+\centering
+\caption{Testigos exactos de $b^2 = F^2 - 34 a^2$ y de la cota $34 a^2 \le F^2$ (Teorema \#782).}
+{\small
+\begin{tabular}{|r|r|r|r|r|r|}
+\hline
+$b$ & $F$ & $a$ & $34 a^2$ & $F^2$ & $b^2 = F^2 - 34 a^2$ \\
+\hline
+$15$ & $19$ & $2$ & $136$ & $361$ & $225$ \\
+$25$ & $25$ & $0$ & $0$ & $625$ & $625$ \\
+$9$ & $25$ & $4$ & $544$ & $625$ & $81$ \\
+$33$ & $35$ & $2$ & $136$ & $1\,225$ & $1\,089$ \\
+$1$ & $35$ & $6$ & $1\,224$ & $1\,225$ & $1$ \\
+$25$ & $43$ & $6$ & $1\,224$ & $1\,849$ & $625$ \\
+$15$ & $49$ & $8$ & $2\,176$ & $2\,401$ & $225$ \\
+$9$ & $59$ & $10$ & $3\,400$ & $3\,481$ & $81$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+La soluci\'on fundamental de Pell $(b, F, a) = (1, 35, 6)$ ($35^2 - 34\cdot 6^2 = 1\,225 - 1\,224 = 1$) queda certificada en \path{Bloque02MILOVerificado.lean}. En \path{Bloque02MILO.lean}, \path{cota_34_a_sq_le_F_sq} compila sobre \texttt{[propext, Classical.choice, Quot.sound]}.
+
+
+\subsection*{Paso 5.2. Acoplamiento con el descenso infinito de Fermat en la Secci\'on 8.43}
+En \path{Sistema153_8_43.lean}, la cota $34 a^2 \le F^2$ (Teorema~\#782) se combina inmediatamente con las identidades $g^2 + b^2 = 2 F^2 - 18 a^2$ y $K_A^2 - 16 F^2 = 306 a^2$, y precede a la cascada de obstrucciones locales exactas:
+\begin{itemize}
+  \item \textbf{M\'odulo $8$:} $8\mid a$ y $4\mid K_A$;
+  \item \textbf{M\'odulos impares:} $3\mid a$, $5\mid a$ y $7\mid a$, forzando $840\mid a$ (luego $F \ge \sqrt{34}\cdot 840 > 4\,897$ para cualquier soluci\'on con $a\neq 0$);
+  \item \textbf{Cierre global por descenso de Fermat:} la cu\'artica $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$ carece de soluciones enteras no triviales, cerrando incondicionalmente todo el sector $N_*=25, m_G=153$.
+\end{itemize}
+As\'i, el Teorema~\#782 establece la primera barrera m\'etrica exacta de todo el m\'odulo \path{Sistema153_8_43.lean}.
+
+% ==============================================================================
+% DEMOSTRACION 6: TEOREMA #1172
+% ==============================================================================
+
+\textbf{Trazabilidad formal en \path{Bloque02MILO.lean}:}
+La declaraci\'on \path{cota_34_a_sq_le_F_sq} invoca la no-negatividad del cuadrado en $\mathbb{Z}$ (\texttt{sq\_nonneg b}) y concluye $34 a^2 \le F^2$ mediante \texttt{linarith} sobre \texttt{[propext, Classical.choice, Quot.sound]}. En \path{Bloque02MILOVerificado.lean} se certifica la soluci\'on fundamental de Pell $(b, F, a) = (1, 35, 6)$ ($1^2 = 35^2 - 34\cdot 6^2$).
+
+\clearpage
+\section{Demostraci\'on completa del Teorema \#1172}
+
+{\small\emph{Fuente interna:} \path{FORMAL_N3/EscaleraEscapeM0NueveYUno_8_82.lean} (l\'ineas 41--42, Secci\'on~8.82).\\
+\emph{Declaraci\'on Lean~4:} \path{no_2_mul_sq_29}.}
+
+\textbf{Enunciado.} Para todo $n\in\mathbb{Z}/29\mathbb{Z}$, si $\mathrm{IsSquare}(n)$ y $n\neq 0$, entonces $\neg\,\mathrm{IsSquare}(2\cdot n)$.
+
+\subsection*{Paso 6.1. Enumeraci\'on de $Q_{29}$, criterio de Euler y comprobaci\'on}
+Elevando al cuadrado $x\in\{1,\dots,14\}$ m\'odulo $29$ se obtienen exactamente los $14$ cuadrados no nulos:
+\[
+  Q_{29} = \{1, 4, 5, 6, 7, 9, 13, 16, 20, 22, 23, 24, 25, 28\}.
+\]
+Por el criterio de Euler, $2^{14} = 16\,384 = 565\cdot 29 - 1 \equiv -1 \pmod{29}$, mientras que todo $n = a^2\in Q_{29}$ satisface $n^{14} = a^{28} \equiv 1\pmod{29}$. En consecuencia, para todo $n\in Q_{29}$:
+\[
+  (2n)^{14} = 2^{14}\cdot n^{14} \equiv (-1)(1) = -1 \not\equiv 1 \pmod{29},
+\]
+lo cual impide que $2n$ sea cuadrado en $\mathbb{Z}/29\mathbb{Z}$.
+
+\begin{table}[h]
+\centering
+\caption{Partici\'on completa de $(\mathbb{Z}/29\mathbb{Z})^\times$ en $Q_{29}$ (cuadrados) y $2 Q_{29}$ (no-cuadrados) (Teorema \#1172).}
+{\footnotesize
+\begin{tabular}{|r|r|c|c||r|r|c|c|}
+\hline
+$n\in Q_{29}$ & $2n\bmod 29$ & $\left(\frac{n}{29}\right)$ & $\left(\frac{2n}{29}\right)$ & $n\in Q_{29}$ & $2n\bmod 29$ & $\left(\frac{n}{29}\right)$ & $\left(\frac{2n}{29}\right)$ \\
+\hline
+$1$ & $2$ & $+1$ & $-1$ & $16$ & $3$ & $+1$ & $-1$ \\
+$4$ & $8$ & $+1$ & $-1$ & $20$ & $11$ & $+1$ & $-1$ \\
+$5$ & $10$ & $+1$ & $-1$ & $22$ & $15$ & $+1$ & $-1$ \\
+$6$ & $12$ & $+1$ & $-1$ & $23$ & $17$ & $+1$ & $-1$ \\
+$7$ & $14$ & $+1$ & $-1$ & $24$ & $19$ & $+1$ & $-1$ \\
+$9$ & $18$ & $+1$ & $-1$ & $25$ & $21$ & $+1$ & $-1$ \\
+$13$ & $26$ & $+1$ & $-1$ & $28$ & $27$ & $+1$ & $-1$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+Sin $n\neq 0$, $n = 0 = 0^2$ y $2\cdot 0 = 0 = 0^2$ refutan la conclusi\'on. En \path{Bloque02MILO.lean}, \path{no_2_mul_sq_29} se cierra por \texttt{decide} sobre \texttt{[propext, Classical.choice, Quot.sound]}.
+
+
+\subsection*{Paso 6.2. Comparaci\'on en la escalera de primos $\{5, 17, 29, 37, 41\}$ de la Secci\'on 8.82}
+La obstrucci\'on $n = \square \neq 0 \implies 2n \neq \square$ depende exclusivamente de la clase de congruencia $p\bmod 8$: se cumple en todos los primos $p\equiv 3, 5\pmod{8}$ (donde $\left(\frac{2}{p}\right) = -1$) y falla en todos los primos $p\equiv 1, 7\pmod{8}$ (donde $\left(\frac{2}{p}\right) = +1$).
+
+\begin{table}[h]
+\centering
+\caption{Papel del Teorema \#1172 ($p=29$) dentro de la escalera modular de la Secci\'on 8.82.}
+{\small
+\begin{tabular}{|r|c|c|c|l|}
+\hline
+Primo $p$ & $p\bmod 8$ & $\left(\frac{2}{p}\right)$ & Obstrucci\'on $2n\neq\square$ & Teorema MILO / Observaci\'on \\
+\hline
+$5$  & $5$ & $-1$ & \textbf{S\'i} & Teorema \#1171 (primer pelda\~no) \\
+$17$ & $1$ & $+1$ & No            & $1 = 1^2,\; 2 = 6^2$ ambos cuadrados \\
+$29$ & $5$ & $-1$ & \textbf{S\'i} & \textbf{Teorema \#1172} (segundo pelda\~no) \\
+$37$ & $5$ & $-1$ & \textbf{S\'i} & Teorema \#1173 (tercer pelda\~no) \\
+$41$ & $1$ & $+1$ & No            & Se usa el dual $n\neq\square \Rightarrow 2n\neq\square$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+Al excluir $p = 5$ (Teorema~\#1171) y $p = 29$ (Teorema~\#1172) como divisores de $G$, el factor $d'$ en $G = d' G_1$ salta de $d'\ge 5$ a $d'\ge 29$ y luego a $d'\ge 37$, empujando el umbral certificado de $N_*$ m\'as all\'a de $10^{10}$.
+
+% ==============================================================================
+% DEMOSTRACION 7: TEOREMA #587
+% ==============================================================================
+
+\textbf{Trazabilidad formal en \path{Bloque02MILO.lean}:}
+La declaraci\'on \path{no_2_mul_sq_29} cuantifica sobre todo $n\in\texttt{ZMod 29}$ y cierra la implicaci\'on $\mathrm{IsSquare}(n) \land n\neq 0 \implies \neg\,\mathrm{IsSquare}(2n)$ por decisi\'on exhaustiva (\texttt{revert n h hn; decide}) sobre \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\clearpage
+\section{Demostraci\'on completa del Teorema \#587}
+
+{\small\emph{Fuente interna:} \path{FORMAL_N3/AuditoriaSeccion8_9.lean} (l\'ineas 242--297, Secci\'on~8.9).\\
+\emph{Declaraci\'on Lean~4:} \path{cota_universal_A1_y_h_global_c2}.}
+
+\textbf{Enunciado.} Para $A_1, K_A, h, c, w_0 m^2, F^4 Q z_0^2, F^2 Q^2 \in \mathbb{Z}$ con $c>0$, $\mathrm{IsCoprime}(h,c)$, $K_A\neq 0$, $0 < w_0 m^2 < 16 F^2 Q^2$, $0 < F^4 Q z_0^2 < F^2 Q^2$, $A_1 K_A = w_0 m^2 - F^4 Q z_0^2$, $w_0 m^2 \neq F^4 Q z_0^2$, $h\mid(w_0 m^2 - F^4 Q z_0^2)$ y $c\mid(w_0 m^2 - F^4 Q z_0^2)$, se tiene $-16 F^2 Q^2 < A_1 < 16 F^2 Q^2$ y $c h < 16 F^2 Q^2$.
+
+\subsection*{Paso 7.1. Acotaci\'on bilateral del producto $A_1 K_A$}
+De $0 < F^4 Q z_0^2 < F^2 Q^2$ se deduce $F^2 Q^2 > 0$. Combinando $0 < w_0 m^2 < 16 F^2 Q^2$ con $0 < F^4 Q z_0^2 < F^2 Q^2$:
+\[
+  -16 F^2 Q^2 < -F^2 Q^2 < w_0 m^2 - F^4 Q z_0^2 = A_1 K_A < 16 F^2 Q^2.
+\]
+
+\subsection*{Paso 7.2. Deducci\'on de $-16 F^2 Q^2 < A_1 < 16 F^2 Q^2$ por casos de signo}
+Como $K_A\neq 0$, distinguimos $K_A < 0$ ($1 \le -K_A$) y $K_A > 0$ ($1 \le K_A$):
+\begin{itemize}
+  \item Si $K_A < 0$ y $A_1 \le -16 F^2 Q^2$: entonces $16 F^2 Q^2 \le -A_1$, luego $16 F^2 Q^2 \le (-A_1)(-K_A) = A_1 K_A$, contradiciendo $A_1 K_A < 16 F^2 Q^2$.
+  \item Si $K_A < 0$ y $A_1 \ge 16 F^2 Q^2$: entonces $16 F^2 Q^2 \le A_1(-K_A) = -(A_1 K_A)$, contradiciendo $-16 F^2 Q^2 < A_1 K_A$.
+  \item Si $K_A > 0$ y $A_1 \le -16 F^2 Q^2$: entonces $16 F^2 Q^2 \le (-A_1) K_A = -(A_1 K_A)$, absurdo.
+  \item Si $K_A > 0$ y $A_1 \ge 16 F^2 Q^2$: entonces $16 F^2 Q^2 \le A_1 K_A$, absurdo.
+\end{itemize}
+
+\subsection*{Paso 7.3. Deducci\'on de $c h < 16 F^2 Q^2$ y testigos exactos}
+De $c\mid(w_0 m^2 - F^4 Q z_0^2)$ escribimos $w_0 m^2 - F^4 Q z_0^2 = c q$. Como $w_0 m^2 \neq F^4 Q z_0^2$, se tiene $q\neq 0$. Por $\mathrm{IsCoprime}(h, c)$ y $h\mid c q$ resulta $h\mid q$. Si $q > 0$, entonces $h\le q$ y $c h \le c q = w_0 m^2 - F^4 Q z_0^2 < 16 F^2 Q^2$. Si $q < 0$, entonces $h\mid(-q)$ con $-q > 0$, luego $h \le -q$ y $c h \le -(c q) = F^4 Q z_0^2 - w_0 m^2 < F^2 Q^2 < 16 F^2 Q^2$.
+
+\begin{table}[h]
+\centering
+\caption{Testigos exactos de las cotas $|A_1| < 16 F^2 Q^2$ y $c h < 16 F^2 Q^2$ (Teorema \#587).}
+{\footnotesize
+\begin{tabular}{|r|r|r|r|r|r|r|r|r|}
+\hline
+$c$ & $h$ & $A_1$ & $K_A$ & $w_0 m^2$ & $F^4 Q z_0^2$ & $F^2 Q^2$ & $c h$ & $16 F^2 Q^2$ \\
+\hline
+$1$ & $5$ & $10$ & $1$ & $15$ & $5$ & $25$ & $5$ & $400$ \\
+$1$ & $7$ & $14$ & $2$ & $31$ & $3$ & $25$ & $7$ & $400$ \\
+$4$ & $3$ & $24$ & $2$ & $55$ & $7$ & $25$ & $12$ & $400$ \\
+$8$ & $5$ & $40$ & $3$ & $135$ & $15$ & $25$ & $40$ & $400$ \\
+$9$ & $7$ & $-63$ & $2$ & $10$ & $136$ & $169$ & $63$ & $2704$ \\
+$8$ & $11$ & $88$ & $1$ & $100$ & $12$ & $25$ & $88$ & $400$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+
+\subsection*{Paso 7.4. An\'alisis individual de necesidad de hip\'otesis y aplicaci\'on en $c=2$}
+Cada una de las hip\'otesis del Teorema~\#587 cumple un papel preciso e irremplazable:
+\begin{enumerate}
+  \item \textbf{Necesidad de $K_A \neq 0$:} si $K_A = 0$, la ecuaci\'on $A_1 K_A = w_0 m^2 - F^4 Q z_0^2$ fuerza $w_0 m^2 = F^4 Q z_0^2$ y deja $A_1$ completamente libre.
+  \item \textbf{Necesidad de $w_0 m^2 \neq F^4 Q z_0^2$:} si ambos t\'erminos coincidieran, su diferencia ser\'ia $0$, divisible por todo entero $h$ arbitrariamente grande, destruyendo la cota $c h < 16 F^2 Q^2$.
+  \item \textbf{Necesidad de $\mathrm{IsCoprime}(h, c)$:} sin coprimalidad entre $h$ y $c$, el producto $c h$ puede superar $|w_0 m^2 - F^4 Q z_0^2|$ (por ejemplo, con $c = h = 10$ y diferencia $10$, ambos dividen a $10$, pero $c h = 100 > 10$).
+  \item \textbf{Aplicaci\'on en la Secci\'on 8.9:} tomando $c = g_w^2$ (cuando $\eta = +1$) o $c = 8 g_w^2$ (cuando $\eta = -1$, gracias a que $8\mid(x^2-y^2)$ para impares), el Teorema~\#587 acota $h < 16 F^2 Q^2 / c$, reduciendo a un conjunto finito el rango de b\'usqueda de $h$ para cada par $(F, Q)$.
+\end{enumerate}
+
+% ==============================================================================
+% DEMOSTRACION 8: TEOREMA #1562
+% ==============================================================================
+
+\textbf{Trazabilidad formal en \path{Bloque02MILO.lean}:}
+La declaraci\'on \path{cota_universal_A1_y_h_global_c2} acota $-16 F^2 Q^2 < A_1 < 16 F^2 Q^2$ mediante an\'alisis de los cuatro signos de $(K_A, A_1)$ usando \texttt{mul\_le\_mul} y \texttt{linarith}, y luego deduce $c h < 16 F^2 Q^2$ aplicando \texttt{IsCoprime.dvd\_of\_dvd\_mul\_left} e \texttt{Int.le\_of\_dvd} sobre el cociente no nulo $q = (w_0 m^2 - F^4 Q z_0^2)/c$, compilando sobre \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\clearpage
+\section{Demostraci\'on completa del Teorema \#1562}
+
+{\small\emph{Fuente interna:} \path{FORMAL_N3/HipotenusaNoCuadrada_Acoplamiento_8_163.lean} (l\'ineas 121--421, Secci\'on~8.163).\\
+\emph{Declaraci\'on Lean~4:}\\
+\path{hipotenusa_no_cuadrada_soporte_compuesto_legendre_D_mod_H_y_cierre_D_cuadrado_c2_8_163}.}
+
+\subsection*{Paso 8.1. Coprimalidades y exclusi\'on de primos $\ell\equiv 3\pmod{4}$ en $H$}
+Si un primo $p$ dividiera a $u$ y a $\delta$, dividir\'ia a $v = u + 2\delta$, contradiciendo $\gcd(u,v)=1$; luego $\gcd(u,\delta)=1$ y $\gcd(u+\delta, \delta) = 1$. Si $p\mid H = (u+\delta)^2+\delta^2$ y $p\mid\delta$, entonces $p\mid(u+\delta)^2 \implies p\mid(u+\delta)$, contradiciendo $\gcd(u+\delta,\delta)=1$; an\'alogamente $\gcd(H, u+\delta) = 1$. Como $u$ es impar y $\delta$ es par, $H = (u+\delta)^2 + \delta^2$ es impar, luego $\gcd(H, 2) = 1$ y $\gcd(H, C) = \gcd(H, 2\delta(u+\delta)) = 1$. De $H = d y^2$ se hereda $\gcd(d,\delta)=1$. Adem\'as, ning\'un primo $\ell\equiv 3\pmod{4}$ divide a $H$ (pues $\ell\mid(u+\delta)^2+\delta^2$ con $\ell\nmid\delta$ implicar\'ia $\left(\frac{-1}{\ell}\right)=+1$, imposible).
+
+\subsection*{Paso 8.2. Identidad $H = D + 2\delta^2$ y ley rec\'iproca $\left(\frac{D}{p}\right)=\left(\frac{2}{p}\right)$}
+Expandiendo directamente:
+\[
+  H = (u+\delta)^2 + \delta^2 = u^2 + 2 u \delta + 2\delta^2 = u(u + 2\delta) + 2\delta^2 = D + 2\delta^2.
+\]
+Para todo primo $p\mid H$, se tiene $p\equiv 1\pmod{4}$ (Paso~8.1) y $p\nmid\delta$, luego $D \equiv (-1)\cdot 2\cdot \delta^2 \pmod{p}$ en $\mathbb{Z}/p\mathbb{Z}$. Por multiplicatividad del s\'imbolo de Legendre:
+\[
+  \left(\frac{D}{p}\right) = \left(\frac{-1}{p}\right)\left(\frac{2}{p}\right)\left(\frac{\delta^2}{p}\right) = (+1)\cdot\left(\frac{2}{p}\right)\cdot(+1) = \left(\frac{2}{p}\right).
+\]
+Si $p\equiv 5\pmod{8}$, entonces $\left(\frac{2}{p}\right)=-1$, luego $\left(\frac{D}{p}\right)=-1$; si existiera $M\in\mathbb{N}$ con $D=M^2$, tendr\'iamos $\left(\frac{D}{p}\right)\in\{0,+1\}$, contradicci\'on. Si $5\mid H$, entonces $5\nmid\delta$, luego $\delta^2\bmod 5\in\{1,4\}$, y de $D+2\delta^2\equiv 0\pmod{5}$ resulta $D\bmod 5\in\{3,2\}$.
+
+\subsection*{Paso 8.3. R\'egimen $D = M^2$, exclusi\'on de $p\equiv 5\pmod{8}$ y cotas en $u < v < 2u$}
+Si $u = u_0^2$ y $v = v_0^2$ con $u_0, v_0$ impares coprimos y $u < v$, entonces $u\equiv v\equiv 1\pmod{8}$, de modo que $2\delta = v - u\equiv 0\pmod{8}$, es decir $4\mid\delta$. Luego $\delta^2\equiv 0\pmod{16}$ y $H = (u+\delta)^2 + \delta^2 \equiv 1\pmod{8}$. Como $H = d y^2$ es impar, $y$ es impar ($y^2\equiv 1\pmod{8}$), forzando $d\equiv 1\pmod{8}$.
+
+Como $D = (u_0 v_0)^2$ es cuadrado perfecto, ning\'un primo $p\mid H$ puede cumplir $p\equiv 5\pmod{8}$ (por el Paso~8.2), ni $p\equiv 3\pmod{4}$ (por el Paso~8.1), ni $p=2$; luego todo primo $p\mid H$ cumple $p\equiv 1\pmod{8}$. El menor primo $\equiv 1\pmod{8}$ es $17$, de donde $y > 1 \implies y \ge 17$.
+
+Finalmente, si $v < 2u$, entonces $u_0 < v_0$ impares obliga a $v_0 \ge u_0 + 2$, luego $(u_0+2)^2 \le v < 2 u_0^2$. Comprobando $u_0=1$ ($9 < 2$, falso) y $u_0=3$ ($25 < 18$, falso), necesariamente $u_0 \ge 5$, $v_0 \ge 7$, $u = u_0^2 \ge 25$, $v = v_0^2 \ge 49$, $\delta = (v-u)/2 \ge (49-25)/2 = 12$, $D = uv \ge 25\cdot 49 = 1\,225$ y $H = D + 2\delta^2 \ge 1\,225 + 2\cdot 144 = 1\,513$.
+
+\begin{table}[h]
+\centering
+\caption{Verificaci\'on de la ley rec\'iproca $\left(\frac{D}{p}\right)=\left(\frac{2}{p}\right)$ y de $5\mid H \Rightarrow D\bmod 5\in\{2,3\}$ (Teorema \#1562, Parte 1).}
+{\footnotesize
+\begin{tabular}{|r|r|r|r|r|r|c|c|c|}
+\hline
+$u$ & $v$ & $\delta$ & $D=uv$ & $H$ & $p\mid H$ & $p\bmod 8$ & $\left(\frac{D}{p}\right)=\left(\frac{2}{p}\right)$ & $D\bmod 5$ \\
+\hline
+$1$ & $5$ & $2$ & $5$ & $13$ & $13$ & $5$ & $-1$ & $0$ \\
+$3$ & $7$ & $2$ & $21$ & $29$ & $29$ & $5$ & $-1$ & $1$ \\
+$5$ & $9$ & $2$ & $45$ & $53$ & $53$ & $5$ & $-1$ & $0$ \\
+$7$ & $15$ & $4$ & $105$ & $137$ & $137$ & $1$ & $1$ & $0$ \\
+$9$ & $17$ & $4$ & $153$ & $185$ & $5$ & $5$ & $-1$ & $3$ \\
+$11$ & $23$ & $6$ & $253$ & $325$ & $5$ & $5$ & $-1$ & $3$ \\
+$13$ & $25$ & $6$ & $325$ & $397$ & $397$ & $5$ & $-1$ & $0$ \\
+$15$ & $23$ & $4$ & $345$ & $377$ & $13$ & $5$ & $-1$ & $0$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{R\'egimen $D = M^2$ ($u=u_0^2, v=v_0^2$): $4\mid\delta$, $H\equiv 1\pmod 8$, todo $p\mid H$ cumple $p\equiv 1\pmod 8$, y umbral en $u<v<2u$ (Teorema \#1562, Parte 2).}
+{\footnotesize
+\begin{tabular}{|r|r|r|r|r|r|r|l|c|}
+\hline
+$u_0$ & $v_0$ & $u$ & $v$ & $\delta$ & $D$ & $H$ & Factorizaci\'on de $H$ & $v<2u$? \\
+\hline
+$1$ & $3$ & $1$ & $9$ & $4$ & $9$ & $41$ & $41$ & No \\
+$3$ & $5$ & $9$ & $25$ & $8$ & $225$ & $353$ & $353$ & No \\
+$5$ & $7$ & $25$ & $49$ & $12$ & $1\,225$ & $1\,513$ & $17\cdot 89$ & S\'i \\
+$7$ & $9$ & $49$ & $81$ & $16$ & $3\,969$ & $4\,481$ & $4481$ & S\'i \\
+$9$ & $11$ & $81$ & $121$ & $20$ & $9\,801$ & $10\,601$ & $10601$ & S\'i \\
+$5$ & $9$ & $25$ & $81$ & $28$ & $2\,025$ & $3\,593$ & $3593$ & No \\
+$7$ & $11$ & $49$ & $121$ & $36$ & $5\,929$ & $8\,521$ & $8521$ & No \\
+$11$ & $13$ & $121$ & $169$ & $24$ & $20\,449$ & $21\,601$ & $21601$ & S\'i \\
+\hline
+\end{tabular}}
+\end{table}
+
+
+\subsection*{Paso 8.4. Demostraci\'on completa del lema auxiliar sobre primos $\ell\equiv 3\pmod{4}$ y alcance}
+Un pilar esencial del Teorema~\#1562 es el lema auxiliar \path{no_prime_3mod4_dvd_coprime_sum_sq}: si $\gcd(a,b)=1$ y $\ell\equiv 3\pmod{4}$ es primo, entonces $\ell\nmid(a^2+b^2)$. Su demostraci\'on directa en $\mathbb{Z}/\ell\mathbb{Z}$ es:
+\begin{enumerate}
+  \item Si $\ell\mid(a^2+b^2)$, entonces $a^2 + b^2 \equiv 0\pmod{\ell}$.
+  \item Necesariamente $b\not\equiv 0\pmod{\ell}$: de lo contrario $\ell\mid b$ y $\ell\mid a^2 \implies \ell\mid a$, contradiciendo $\gcd(a,b)=1$.
+  \item Invirtiendo $b$ en el cuerpo $\mathbb{Z}/\ell\mathbb{Z}$ resulta $(a b^{-1})^2 \equiv -1\pmod{\ell}$, lo que implica $\left(\frac{-1}{\ell}\right) = +1$, en contradicci\'on con $\left(\frac{-1}{\ell}\right) = (-1)^{(\ell-1)/2} = -1$ para $\ell\equiv 3\pmod{4}$.
+\end{enumerate}
+En el r\'egimen $D = M^2$, este lema descarta todos los primos $\equiv 3\pmod{4}$ de $H$, mientras que la ley rec\'iproca $\left(\frac{D}{p}\right) = \left(\frac{2}{p}\right)$ descarta todos los primos $\equiv 5\pmod{8}$, dejando exclusivamente primos $p\equiv 1\pmod{8}$ ($17, 41, 73, 89, 97,\dots$). En el testigo m\'inimo de la franja $u<v<2u$ ($u_0=5, v_0=7, u=25, v=49, \delta=12, D=1\,225$), se verifica $H = 37^2 + 12^2 = 1\,513 = 17\cdot 89$, donde ambos factores primos cumplen $17\equiv 89\equiv 1\pmod{8}$.
+
+% ==============================================================================
+% DEMOSTRACION 9: TEOREMA #197
+% ==============================================================================
+
+\textbf{Trazabilidad formal en \path{Bloque02MILO.lean}:}
+La declaraci\'on \path{hipotenusa_no_cuadrada_soporte_compuesto_legendre_D_mod_H_y_cierre_D_cuadrado_c2_8_163} utiliza \texttt{legendreSym.at\_neg\_one}, \texttt{legendreSym.at\_two}, \texttt{legendreSym.mul} y \texttt{legendreSym.eq\_one\_iff} de Mathlib junto con el lema auxiliar \path{no_prime_3mod4_dvd_coprime_sum_sq}, compilando con \texttt{0 sorry} sobre \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\clearpage
+\section{Demostraci\'on completa del Teorema \#197}
+
+{\small\emph{Fuente interna:} \path{FORMAL_N3/UnicidadEncajeA8_27.lean} (l\'ineas 11--24, Secci\'on~8.27).\\
+\emph{Declaraci\'on Lean~4:} \path{unicidad_en_ventana}.}
+
+\textbf{Enunciado.} Para $L,A,B,F,h,k\in\mathbb{Z}$ con $\mathrm{IsCoprime}(L,A)$, $12F\le L$, $-6F<h<6F$, $-6F<k<6F$, $L\mid(B+Ah)$ y $L\mid(B+Ak)$, se cumple $h = k$.
+
+\subsection*{Paso 9.1. Transferencia de divisibilidad y cierre por tricotom\'ia}
+De $L\mid(B+Ah)$ y $L\mid(B+Ak)$ resulta
+\[
+  L \mid (B+Ah) - (B+Ak) = A(h - k).
+\]
+Por $\mathrm{IsCoprime}(L, A)$, el lema de Euclides implica $L\mid(h - k)$. Aplicamos tricotom\'ia en $\mathbb{Z}$:
+\begin{itemize}
+  \item Si $h < k$: entonces $0 < k - h$ y $L\mid(k - h)$, luego $L \le k - h$. Pero $h > -6F$ y $k < 6F$ dan $k - h < 6F - (-6F) = 12 F \le L$, absurdo.
+  \item Si $h > k$: entonces $0 < h - k$ y $L\mid(h - k)$, luego $L \le h - k < 12 F \le L$, absurdo.
+  \item Luego $h = k$.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Testigos exactos de unicidad de representante en la ventana $(-6F, 6F)$ bajo $12F \le L$ y $\gcd(L,A)=1$ (Teorema \#197).}
+{\small
+\begin{tabular}{|r|r|r|r|r|r|c|}
+\hline
+$L$ & $A$ & $B$ & $F$ & $12F$ & Ventana $(-6F, 6F)$ & $\gcd(L,A)$ \\
+\hline
+$61$ & $7$ & $13$ & $5$ & $60$ & $(- 30,\; 30)$ & $1$ \\
+$125$ & $11$ & $29$ & $10$ & $120$ & $(- 60,\; 60)$ & $1$ \\
+$289$ & $18$ & $5$ & $24$ & $288$ & $(- 144,\; 144)$ & $1$ \\
+$169$ & $12$ & $41$ & $14$ & $168$ & $(- 84,\; 84)$ & $1$ \\
+$221$ & $16$ & $7$ & $18$ & $216$ & $(- 108,\; 108)$ & $1$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+
+\subsection*{Paso 9.2. An\'alisis de fronteras, contraejemplos y conexi\'on con el Teorema \#196}
+Acoplado con el Teorema~\#196 ($C^2 X = A_0 + A_1 h$), tomando $L = C^2$, $A = A_1$ y $B = A_0$, el Teorema~\#197 garantiza que dentro de la ventana abierta $(-6F, 6F)$ existe a lo sumo un entero $h$ compatible con la ecuaci\'on de encaje siempre que $12 F \le C^2$ y $\gcd(C^2, A_1) = 1$.
+
+La condici\'on $12 F \le L$ es \'optima en el sentido exacto:
+\begin{itemize}
+  \item \textbf{Frontera $L = 12 F - 2$:} para $F = 1$ (ventana $(-6, 6)$), $L = 10$, $A = 1$, $B = 5$, los dos enteros distintos $h = -5$ y $k = 5$ pertenecen a $(-6, 6)$ y satisfacen $10\mid(5-5)$ y $10\mid(5+5)$.
+  \item \textbf{Frontera $L = 12 F - 1$:} para $F = 1$, $L = 11$ no admite dos enteros en $(-6, 6)$ a distancia $11$ (la distancia m\'axima entre enteros en $(-6, 6)$ es $5 - (-5) = 10 < 11$), pero la cota $12 F \le L$ vale uniformemente para todo $F\ge 1$ y cubre incluso la formulaci\'on real sin redondeos.
+  \item \textbf{Necesidad de $\mathrm{IsCoprime}(L, A)$:} si $\gcd(L, A) = d > 1$, la separaci\'on m\'inima entre soluciones cae a $L/d$, permitiendo m\'ultiples representantes en $(-6F, 6F)$ tan pronto como $L/d < 12 F$.
+\end{itemize}
+
+% ==============================================================================
+% SECCION 10: TESTIGOS, TEOREMA MAESTRO Y REFERENCIAS UNIFICADAS
+% ==============================================================================
+
+\textbf{Trazabilidad formal en \path{Bloque02MILO.lean}:}
+La declaraci\'on \path{unicidad_en_ventana} combina \texttt{dvd\_sub}, \texttt{IsCoprime.dvd\_of\_dvd\_mul\_left}, \texttt{lt\_trichotomy}, \texttt{Int.le\_of\_dvd} y \texttt{omega}, compilando exclusivamente sobre \texttt{[propext, Quot.sound]} sin \texttt{Classical.choice}.
+
+\clearpage
+\section{Testigos aritm\'eticos, Teorema Maestro y cierre formal}
+
+En \path{Bloque02MILOVerificado.lean} se certifican \path{testigos_aritmeticos_bloque02_milo} y \path{teorema_maestro_bloque02_9_teoremas_milo}, reuniendo los nueve teoremas del Bloque~02 en su orden exacto junto con sus testigos num\'ericos exactos: $995\,328 < 32^4$ y $12\cdot 31 < 5^4$ (\#1367); $(3,4,7,10)\mapsto (x,y)=(3,7)$ (\#2); $g(99)=61\,561$ y $g(109)=65\,741$ (\#977); $255+84=339$ y $5\cdot 85=425$ (\#392); $1^2 = 35^2 - 34\cdot 6^2$ (\#782); $\mathrm{IsSquare}(1)\land\neg\,\mathrm{IsSquare}(2)$ en $\mathbb{Z}/29\mathbb{Z}$ (\#1172); $|11|<16$ y $1\cdot 5 < 16$ (\#587); $D = 25\cdot 49 = 1\,225$ y $H = 37^2+12^2 = 1\,513 = 17\cdot 89$ (\#1562); y $\mathrm{IsCoprime}(61,7)$ con $12\cdot 5 \le 61$ (\#197).
+
+
+\subsection*{Paso 10.1. Verificaci\'on individual de los nueve testigos de \path{testigos_aritmeticos_bloque02_milo}}
+\begin{enumerate}
+  \item \textbf{Testigo de \#1367:} $995\,328 < 1\,048\,576 = 32^4$ y $12\cdot 31 = 372 < 625 = 5^4$, confirmando las dos barreras num\'ericas que cierran $k_q$ par en $(s_p=-1, s_q=-1)$.
+  \item \textbf{Testigo de \#2:} aplicando \path{criterio_ordenado_reciproco} a $(d_1,d_2,d_3,d_4)=(3,4,7,10)$ se obtiene el testigo constructivo $(x,y)=(3,7)$ con $0 < 3 < 7$, $4 = 7-3$ y $10 = 3+7$.
+  \item \textbf{Testigo de \#977:} las fronteras del bloque \texttt{f1\_10} satisfacen $g(99) = (83\,521 + 199^2)/2 = 61\,561$ y $g(109) = (83\,521 + 219^2)/2 = 65\,741$.
+  \item \textbf{Testigo de \#392:} el cuarto tramo recorre $255 + 84 = 339$ dentro de la partici\'on $5\cdot 85 = 425$ de $\mathrm{Fin}\,425$.
+  \item \textbf{Testigo de \#782:} la terna fundamental de Pell $(b,F,a)=(1,35,6)$ verifica $1^2 = 35^2 - 34\cdot 6^2 = 1\,225 - 1\,224$ y $34\cdot 6^2 = 1\,224 \le 1\,225 = 35^2$.
+  \item \textbf{Testigo de \#1172:} en $\mathbb{Z}/29\mathbb{Z}$, $1 = 1^2$ es cuadrado no nulo y \path{no_2_mul_sq_29} certifica $\neg\,\mathrm{IsSquare}(2\cdot 1)$.
+  \item \textbf{Testigo de \#587:} la instancia $(c, h, A_1, K_A, w_0 m^2, F^4 Q z_0^2, F^2 Q^2) = (1, 5, 11, 1, 15, 4, 1)$ satisface $-16 < 11 < 16$ y $1\cdot 5 = 5 < 16$.
+  \item \textbf{Testigo de \#1562:} el m\'inimo de la franja $u < v < 2u$ con $D = M^2$ ($u_0=5, v_0=7, u=25, v=49, \delta=12$) cumple $D = 25\cdot 49 = 1\,225$ y $H = 37^2 + 12^2 = 1\,513 = 17\cdot 89$ (ambos factores primos $\equiv 1\pmod{8}$).
+  \item \textbf{Testigo de \#197:} la identidad de B\'ezout $3\cdot 61 + (-26)\cdot 7 = 183 - 182 = 1$ certifica $\mathrm{IsCoprime}(61, 7)$ junto con $12\cdot 5 = 60 \le 61$.
+\end{enumerate}
+
+\subsection*{Paso 10.2. Ensamblaje de \path{teorema_maestro_bloque02_9_teoremas_milo}}
+La declaraci\'on maestra re\'une en una \'unica conjunci\'on verificada los nueve teoremas completos del Bloque~02 (\#1367, \#2, \#977, \#392, \#782, \#1172, \#587, \#1562 y \#197) en su orden exacto, compilando en serie con \texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, \texttt{0 native\_decide} y \'unicamente \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[h]
+\centering
+\caption{Resumen consolidado de verificaci\'on formal en Lean~4.36.0 + Mathlib del Bloque 02.}
+{\small
+\begin{tabular}{|p{1.2cm}|p{6.2cm}|p{2.9cm}|p{3.9cm}|}
+\hline
+\textbf{ID} & \textbf{Declaraci\'on Lean 4} & \textbf{Secci\'on} & \textbf{\texttt{\#print axioms}} \\
+\hline
+\#1367 & {\footnotesize\texttt{cierre\_SC10\_sp\_neg\_sq\_neg\_kq\_par}} & Sec. 8.103 & \texttt{propext, choice, Quot} \\
+\#2    & {\footnotesize\texttt{criterio\_ordenado\_reciproco}} & N1--N2 Base & \texttt{propext, Quot.sound} \\
+\#977  & {\footnotesize\texttt{f1\_10}} & Sec. 8.55 & Ninguno ($0$ axiomas) \\
+\#392  & {\footnotesize\texttt{c5101\_3}} & C\'odigo \#3 & \texttt{propext, Quot.sound} \\
+\#782  & {\footnotesize\texttt{cota\_34\_a\_sq\_le\_F\_sq}} & Sec. 8.43 & \texttt{propext, choice, Quot} \\
+\#1172 & {\footnotesize\texttt{no\_2\_mul\_sq\_29}} & Sec. 8.82 & \texttt{propext, choice, Quot} \\
+\#587  & {\footnotesize\texttt{cota\_universal\_A1\_y\_h\_global\_c2}} & Sec. 8.9 & \texttt{propext, choice, Quot} \\
+\#1562 & {\footnotesize\texttt{hipotenusa\_no\_cuadrada\_soporte\_}}\allowbreak{\footnotesize\texttt{compuesto\_legendre\_D\_mod\_H\_y\_}}\allowbreak{\footnotesize\texttt{cierre\_D\_cuadrado\_c2\_8\_163}} & Sec. 8.163 & \texttt{propext, choice, Quot} \\
+\#197  & {\footnotesize\texttt{unicidad\_en\_ventana}} & Sec. 8.27 & \texttt{propext, Quot.sound} \\
+Test.  & {\footnotesize\texttt{testigos\_aritmeticos\_bloque02\_milo}} & Bloque 02 & \texttt{propext, choice, Quot} \\
+Mtro.  & {\footnotesize\texttt{teorema\_maestro\_bloque02\_9\_}}\allowbreak{\footnotesize\texttt{teoremas\_milo}} & Bloque 02 & \texttt{propext, choice, Quot} \\
+\hline
+\end{tabular}}
+\end{table}
+
+\textbf{Cierre de alcance:} cada uno de los nueve teoremas queda demostrado y certificado formalmente en su dominio exacto; permanecen expl\'icitamente abiertos el cierre global del Nivel~3 ($N_3$) y el problema general $9/9$ estrictamente positivo para $\omega(E)\ge 4$.
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Gaussian integers and magic squares of squares}, manuscrito de investigaci\'on, 2019.
+\bibitem{RomeYamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the existence of magic squares of squares}, preprint arXiv:2306.03891, 2023.
+\bibitem{AuelSinger2025} A.~Auel y M.~Singer, \emph{Geometric obstructions to $3\times 3$ magic squares of squares}, 2025.
+\bibitem{MILOIndice} G.~A.~Rojas Avil\'es, \emph{\'Indice Maestro y m\'odulos formales de MILO} ({\small\path{FORMAL/}} y {\small\path{FORMAL_N3/}}, Secciones N1--N2, C\'odigo~\#3, 8.9, 8.27, 8.43, 8.55, 8.82, 8.103 y 8.163), 2026.
+\bibitem{ArtBloque02} G.~A.~Rojas Avil\'es, \emph{Bloque 02 de Teoremas Certificados de MILO (\#1367, \#2, \#977, \#392, \#782, \#1172, \#587, \#1562 y \#197)}, art\'iculo cient\'ifico adjunto en este paquete, 2026.
+\end{thebibliography}
+
+\end{document}
